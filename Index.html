@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gourav Attar - Skills Showcase</title>
+  <style>
+    /* ==========================================
+       1. बुनियादी रीसेट (Basic Reset)
+       ========================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #06060c; /* प्रीमियम डार्क बैकग्राउंड */
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================
+       2. फुल-स्क्रीन हीरो कंटेनर (Hero Section)
+       ========================================== */
+    .hero-section {
+      min-height: 80vh; /* स्किल्स सेक्शन को जगह देने के लिए थोड़ा एडजस्ट किया गया */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(circle at center, #1a103c 0%, #06060c 100%);
+    }
+
+    .hero-section h1 {
+      font-size: 5rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-section p {
+      font-size: 1.30rem;
+      color: #94a3b8;
+      max-width: 650px;
+      margin-bottom: 3rem;
+      line-height: 1.6;
+    }
+
+    .cta-button {
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(135deg, #a855f7, #2563eb);
+      color: #ffffff;
+      padding: 1rem 2.8rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(37, 99, 235, 0.6);
+      background: linear-gradient(135deg, #2563eb, #a855f7);
+    }
+
+    /* ==========================================
+       3. स्किल्स सेक्शन (Skills Section using CSS Grid)
+       ========================================== */
+    .skills-container {
+      max-width: 1100px; /* निर्देशानुसार कंटेनर की चौड़ाई */
+      margin: 0 auto;    /* स्क्रीन के बिल्कुल बीच में सेट करने के लिए */
+      padding: 4rem 2rem 6rem 2rem;
+    }
+
+    .skills-container h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(to right, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* CSS Grid Layout with auto-fit & minmax */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; /* कार्ड्स के बीच की दूरी */
+    }
+
+    /* इंडिविजुअल स्किल कार्ड स्टाइल */
+    .skill-card {
+      background: rgba(26, 16, 60, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.08); /* डिफॉल्ट थिन बॉर्डर */
+      border-radius: 12px; /* गोल कोनों के लिए */
+      padding: 2rem 1.5rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* होवर इफ़ेक्ट - बॉर्डर कलर चेंज और बॉक्स शैडो */
+    .skill-card:hover {
+      border-color: #3b82f6; /* होवर होने पर बॉर्डर का कलर बदलेगा */
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2); /* सॉफ्ट ग्लोइंग बॉक्स शैडो */
+      transform: translateY(-5px); /* एक्स्ट्रा प्रीमियम लुक के लिए हल्का अपलिफ्ट */
+    }
+
+    /* 4. Descendant Selectors (स्किल्स के H3 और P को कार्ड के दायरे में स्कोप किया) */
+    .skill-card h3 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+      transition: color 0.3s ease;
+    }
+
+    /* होवर करने पर टाइटल का कलर बदलने के लिए */
+    .skill-card:hover h3 {
+      color: #a855f7; 
+    }
+
+    .skill-card p {
+      font-size: 0.95rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    /* ==========================================
+       5. मीडिया क्वेरी (Responsive adjustments)
+       ========================================== */
+    @media (max-width: 600px) {
+      .hero-section h1 {
+        font-size: 2.6rem;
+      }
+      
+      .hero-section p {
+        font-size: 1.1rem;
+      }
+
+      .skills-container h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-section">
+    <h1>GOURAV ATTAR</h1>
+    <p>I craft high-end web experiences combining clean code with futuristic layout designs.</p>
+    <a href="https://students.optimizelabs.io/register" target="_blank" class="cta-button">Register Now</a>
+  </header>
+
+  <main class="skills-container">
+    <h2>Core Expertise</h2>
+    
+    <div class="skills-grid">
+      
+      <div class="skill-card">
+        <h3>HTML5</h3>
+        <p>Crafting semantic structures for accessible and SEO-friendly web applications.</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>CSS3 Grid & Flexbox</h3>
+        <p>Designing modern, responsive layouts that scale seamlessly across device viewports.</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>JavaScript</h3>
+        <p>Implementing dynamic client-side interactions and managing asynchronous structures.</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>UI/UX Architecture</h3>
+        <p>Building intuitive visual hierarchies utilizing clean typography and layout systems.</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Responsive Design</h3>
+        <p>Developing robust media break structures optimized for all smartphone displays.</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Web Performance</h3>
+        <p>Optimizing assets and asset loading cycles for extremely fast response speeds.</p>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
